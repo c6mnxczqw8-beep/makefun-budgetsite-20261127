@@ -1,0 +1,61 @@
+/* Household Budget Planner: a warm kitchen-table look — cream
+   paper, deep green accents, big friendly numbers. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: #26302a; background: #f3efe6;
+  font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  line-height: 1.55;
+}
+header {
+  background: #20402e; color: #fff; padding: 14px 20px;
+  display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline;
+}
+.brand { color: #fff; font-weight: 800; font-size: 1.22rem; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+nav a { color: #bfd8c6; text-decoration: none; font-size: .95rem; padding: 2px 4px; }
+nav a.on { color: #fff; border-bottom: 2px solid #f0b429; }
+main { max-width: 880px; margin: 0 auto; padding: 22px 20px 40px; background: #fffdf8; min-height: 70vh; }
+footer { max-width: 880px; margin: 0 auto; padding: 14px 20px 30px; color: #7a7568; font-size: .85rem; }
+h1 { font-size: 1.85rem; margin: .2em 0 .3em; }
+h2 { font-size: 1.22rem; margin: 1.4em 0 .4em; border-bottom: 2px solid #e3ddcd; padding-bottom: 4px; }
+.lede { font-size: 1.05rem; color: #43524a; }
+.income-row { display: flex; flex-wrap: wrap; gap: 14px 30px; margin: 16px 0 6px; }
+.income-row label { font-weight: 600; display: flex; flex-direction: column; gap: 5px; }
+input[type="number"] {
+  padding: 8px 10px; border: 1.5px solid #b9bfae; border-radius: 7px;
+  font-size: 1.05rem; width: 170px; font-variant-numeric: tabular-nums; background: #fff;
+}
+.goal-wrap { display: flex; align-items: center; gap: 10px; }
+input[type="range"] { width: 170px; accent-color: #2e7d4f; }
+.cat {
+  display: grid; grid-template-columns: 1fr 170px; gap: 2px 14px;
+  padding: 10px 0; border-bottom: 1px dashed #ddd6c2; align-items: center;
+}
+.cat label { font-weight: 600; display: flex; flex-direction: column; }
+.cat .hint { font-weight: 400; color: #7a7568; font-size: .85rem; }
+.cat input { justify-self: end; }
+.bar { grid-column: 1 / -1; height: 12px; background: #eee8d8; border-radius: 6px; overflow: hidden; }
+.bar .fill { height: 100%; background: #2e7d4f; border-radius: 6px; transition: width .15s; }
+.share { grid-column: 1 / -1; color: #7a7568; font-size: .85rem; }
+.summary { margin-top: 20px; border: 1.5px solid #20402e; border-radius: 10px; padding: 16px 18px; background: #f4f9f2; }
+.sum-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.sum { display: flex; flex-direction: column; }
+.sum span { color: #5c6a60; font-size: .88rem; }
+.sum strong { font-size: 1.45rem; }
+.verdict { font-weight: 700; }
+.chart { width: 100%; height: auto; display: block; margin: 8px 0; }
+.chart .cv { font-size: 13px; fill: #43524a; font-weight: 600; }
+.chart .cl { font-size: 13px; fill: #5c6a60; }
+.donut { max-width: 250px; }
+.split { display: flex; gap: 26px; align-items: flex-start; flex-wrap: wrap; }
+table { border-collapse: collapse; margin: 10px 0; min-width: 320px; }
+th, td { border: 1px solid #ddd6c2; padding: 6px 12px; text-align: left; }
+th { background: #f0ebdb; }
+td:nth-child(2), td:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  h1 { font-size: 1.45rem; }
+  main { padding: 16px 14px 30px; }
+  .cat { grid-template-columns: 1fr 130px; }
+  input[type="number"] { width: 130px; }
+  table { min-width: 0; width: 100%; }
+}
